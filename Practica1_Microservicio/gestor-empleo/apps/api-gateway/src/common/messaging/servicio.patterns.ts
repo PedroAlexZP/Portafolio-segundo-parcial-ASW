@@ -1,0 +1,1 @@
+export { ServicioPatterns } from '@contracts';

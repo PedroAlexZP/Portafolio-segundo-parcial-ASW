@@ -1,0 +1,104 @@
+/* === POSTULACIONES === */
+.postulaciones-shell {
+  max-width: 900px;
+  margin: 40px auto;
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 32px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.postulaciones-title {
+  margin: 0 0 18px;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.postulaciones-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 20px;
+}
+
+.postulaciones-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+/* === CARD === */
+.postulacion-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  transition: .15s;
+}
+
+.postulacion-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* === TEXT === */
+.postulacion-info p {
+  margin: 4px 0;
+}
+
+.postulacion-info strong {
+  color: var(--text-muted);
+}
+
+/* === ACTIONS === */
+.acciones {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+}
+
+/* === BUTTONS === */
+.btn {
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.btn-confirmar {
+  background: #23b35c;
+  color: white;
+}
+.btn-confirmar:hover {
+  background: #1ddf70;
+}
+
+.btn-rechazar {
+  background: #d64444;
+  color: white;
+}
+.btn-rechazar:hover {
+  background: #ff6b6b;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  .postulacion-card {
+    padding: 14px;
+  }
+
+  .acciones {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

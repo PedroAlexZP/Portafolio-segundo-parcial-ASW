@@ -1,0 +1,148 @@
+/* ====== SIDEBAR (lado izquierdo) ====== */
+/* Aplica a tu layout: .Sidebar-layout aside {...} */
+.Sidebar-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #181a1f;
+  color: #e7e9ec;
+}
+
+/* Aside: ancho fijo, columna vertical, espacio interno y separación */
+.Sidebar-layout aside {
+  width: 260px;                /* ancho fijo del sidebar */
+  min-width: 220px;
+  max-width: 300px;
+  background-color: #0f1115;   /* fondo oscuro del sidebar */
+  color: #e7e9ec;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;            /* 20px */
+  gap: 1rem;
+  border-right: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 2px 0 8px rgba(0,0,0,0.4) inset;
+}
+
+/* Título / logo en el sidebar */
+.Sidebar-layout aside h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.02em;
+}
+
+/* NAV: ocupa el espacio disponible */
+.Sidebar-layout aside nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  margin-top: 0.5rem;
+}
+
+/* Links del menu (NavLink) */
+.Sidebar-layout aside nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  color: #cfd3d8;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s;
+  outline: none;
+}
+
+/* Iconos dentro del link */
+.Sidebar-layout aside nav a svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: #bfc7d1; /* color de icono por defecto */
+}
+
+/* Hover de link */
+.Sidebar-layout aside nav a:hover {
+  background: linear-gradient(90deg, rgba(10,102,194,0.08), rgba(255,255,255,0.01));
+  color: #eaf2ff;
+  transform: translateX(2px);
+}
+
+/* Estado activo — NavLink pone aria-current="page" en el activo */
+.Sidebar-layout aside nav a[aria-current="page"] {
+  background-color: #1a1d22;
+  color: #0a66c2;               /* color primario en el texto activo */
+  box-shadow: inset 4px 0 0 #0a66c2; /* barra vertical de color */
+}
+
+.Sidebar-layout aside nav a[aria-current="page"] svg {
+  color: #0a66c2; /* icono azul en activo */
+}
+
+/* Botón de cerrar sesión */
+.Sidebar-layout aside > button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.03);
+  color: #ffb4b4;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.12s, transform 0.12s;
+}
+
+.Sidebar-layout aside > button:hover {
+  background: rgba(255, 76, 76, 0.06);
+  transform: translateX(2px);
+}
+
+/* Pie/creditos opcional */
+.Sidebar-layout aside .sidebar-footer {
+  font-size: 0.85rem;
+  color: #97a0ab;
+  margin-top: 0.5rem;
+}
+
+/* ====== OUTLET / CONTENIDO (lado derecho) ====== */
+.Outlet-layout {
+  flex-grow: 1;
+  padding: 28px;
+  overflow-y: auto;
+  background-color: transparent; /* usa background del layout general */
+}
+
+/* Ajustes responsive: en pantallas pequeñas el sidebar se vuelve horizontal */
+@media (max-width: 800px) {
+  .Sidebar-layout {
+    flex-direction: column;
+  }
+
+  .Sidebar-layout aside {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0.6rem;
+    gap: 0.6rem;
+    overflow-x: auto;
+  }
+
+  .Sidebar-layout aside nav {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .Sidebar-layout aside nav a {
+    padding: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .Outlet-layout {
+    padding: 16px;
+  }
+}

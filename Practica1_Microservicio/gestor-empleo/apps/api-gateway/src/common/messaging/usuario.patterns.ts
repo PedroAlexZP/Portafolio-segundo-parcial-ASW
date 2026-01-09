@@ -1,0 +1,1 @@
+export { UsuarioPatterns } from '@contracts';

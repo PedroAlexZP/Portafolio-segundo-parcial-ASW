@@ -1,0 +1,482 @@
+/* ===============================
+   ESTILO GENERAL DEL DASHBOARD
+   Colores, sombras y estética copiadas del sidebar
+================================= */
+
+.dashboard-page {
+  min-height: 100vh;
+  background-color: #181a1f; /* Fondo igual al layout */
+  padding: 28px;
+  color: #e7e9ec;
+}
+
+.dashboard-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ===============================
+   HEADER
+================================= */
+
+.dashboard-header {
+  margin-bottom: 32px;
+}
+
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.dashboard-subtitle {
+  color: #97a0ab;
+  font-size: 1rem;
+}
+
+/* ===============================
+   GRID DE ESTADÍSTICAS
+================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+  margin-bottom: 40px;
+}
+
+/* ===============================
+   CHARTS - Tarjetas de gráficos
+================================= */
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+/* ===============================
+   TABLA
+================================= */
+
+.table-card {
+  background-color: #0f1115;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.table-title {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #0f1115;
+  color: #e7e9ec;
+}
+
+/* Head */
+.table-head-row {
+  background-color: #1a1d22;
+}
+
+.table-header {
+  padding: 12px 20px;
+  text-align: left;
+  font-size: 0.85rem;
+  color: #cfd3d8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Body */
+.table-body .table-row {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.12s;
+}
+
+.table-row:hover {
+  background-color: rgba(255,255,255,0.04);
+}
+
+.table-cell {
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  color: #d9dde2;
+}
+
+/* ===============================
+   BOTÓN "ACTUALIZAR"
+================================= */
+
+.update-button-wrapper {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.btn-update {
+  background-color: #0a66c2;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.15s, transform 0.12s;
+  letter-spacing: 0.02em;
+}
+
+.btn-update:hover {
+  background-color: #0d74da;
+  transform: translateY(-2px);
+}
+
+/* ===============================
+   ESTADOS: LOADING / ERROR
+================================= */
+
+.page-loading,
+.page-error {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-spinner {
+  width: 70px;
+  height: 70px;
+  border: 5px solid rgba(255,255,255,0.08);
+  border-bottom-color: #0a66c2;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.error-container {
+  text-align: center;
+  max-width: 400px;
+}
+
+.error-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ff7979;
+  margin-bottom: 10px;
+}
+
+.error-message {
+  color: #cfd3d8;
+  margin-bottom: 16px;
+}
+
+.btn-retry {
+  background-color: #0a66c2;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;/* ============================================
+   🎨 ESTILO GENERAL — Dashboard Moderno Premium
+============================================ */
+
+.dashboard-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #1f232a, #181a1f);
+  padding: 32px;
+  color: #e7e9ec;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.dashboard-container {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+
+/* ============================================
+   🏷️ HEADER
+============================================ */
+
+.dashboard-header {
+  margin-bottom: 40px;
+  animation: fadeUp 0.6s ease-out;
+}
+
+.dashboard-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+
+.dashboard-subtitle {
+  color: #a8b0ba;
+  font-size: 1.05rem;
+}
+
+
+/* ============================================
+   📊 TARJETAS DE ESTADÍSTICA (STAT CARDS)
+   Glass Card + Glow + Hover Lift
+============================================ */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(14px);
+  border-radius: 14px;
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+}
+
+
+/* ============================================
+   📈 TARJETAS DE GRÁFICOS
+============================================ */
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 36px;
+  margin-bottom: 48px;
+}
+
+.chart-card {
+  background: linear-gradient(145deg, #0f1115, #181b20);
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+  animation: fadeUp 0.8s ease-out;
+}
+
+.chart-card h3 {
+  color: #ffffff;
+  margin-bottom: 18px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+
+/* ============================================
+   📄 TABLA — Estilo premium profesional
+============================================ */
+
+.table-card {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(10px);
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.table-title {
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-head-row {
+  background-color: #1c1f24;
+}
+
+.table-header {
+  padding: 14px 22px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: #cfd3d8;
+  text-transform: uppercase;
+}
+
+.table-row {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: background 0.15s, transform 0.15s;
+}
+
+.table-row:hover {
+  background-color: rgba(255,255,255,0.05);
+  transform: translateX(3px);
+}
+
+.table-cell {
+  padding: 14px 22px;
+  font-size: 1rem;
+  color: #e2e6eb;
+}
+
+
+/* ============================================
+   🔄 BOTÓN "Actualizar Datos"
+============================================ */
+
+.update-button-wrapper {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.btn-update {
+  background: linear-gradient(135deg, #0a66c2, #0a4ea5);
+  color: white;
+  padding: 14px 30px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.2s;
+}
+
+.btn-update:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(10,102,194,0.4);
+}
+
+
+/* ============================================
+   🔄 LOADING & ERROR
+============================================ */
+
+.page-loading,
+.page-error {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-spinner {
+  width: 70px;
+  height: 70px;
+  border: 6px solid rgba(255,255,255,0.08);
+  border-top-color: #0a66c2;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.error-container {
+  text-align: center;
+  max-width: 400px;
+  animation: fadeUp 0.6s ease-out;
+}
+
+.error-title {
+  color: #ff7979;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.btn-retry {
+  background: linear-gradient(135deg, #0a66c2, #0a4ea5);
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: white;
+  border: none;
+  font-weight: 600;
+  transition: transform 0.15s ease;
+}
+
+.btn-retry:hover {
+  transform: translateY(-3px);
+}
+
+
+/* ============================================
+   ✨ ANIMACIONES
+============================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg) }
+  to { transform: rotate(360deg) }
+}
+
+
+/* ============================================
+   📱 RESPONSIVE
+============================================ */
+
+@media (max-width: 800px) {
+  .dashboard-page {
+    padding: 18px;
+  }
+
+  .dashboard-title {
+    font-size: 1.8rem;
+  }
+}
+
+  transition: background 0.12s, transform 0.12s;
+}
+
+.btn-retry:hover {
+  background-color: #0d74da;
+  transform: translateY(-2px);
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 800px) {
+  .dashboard-page {
+    padding: 16px;
+  }
+  
+  .dashboard-title {
+    font-size: 1.6rem;
+  }
+}
