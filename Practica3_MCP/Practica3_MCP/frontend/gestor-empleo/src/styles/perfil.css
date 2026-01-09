@@ -1,0 +1,143 @@
+/* ====== PERFIL (estilo consistente con Sidebar-layout) ====== */
+
+/* Contenedor principal */
+.perfil {
+  min-height: 100%;
+  background-color: transparent; /* usa el fondo del layout */
+  color: #e7e9ec;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+/* Card principal */
+.perfil .card {
+  background-color: #1a1d22;
+  border: 1px solid rgba(255,255,255,0.03);
+  border-radius: 12px;
+  padding: 1.25rem; /* 20px */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+/* Heading */
+.perfil h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+/* Sub-secciones */
+.perfil section {
+  margin-top: 1.25rem;
+  padding: 0.75rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.02);
+}
+
+/* Section title */
+.perfil section h2 {
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+  color: #cfd3d8;
+  font-weight: 600;
+}
+
+/* Texto de info (correo, etc) */
+.perfil p {
+  color: #c4c6ca;
+  margin-bottom: 0.75rem;
+}
+
+/* Inputs */
+.perfil input[type="text"],
+.perfil input[type="password"],
+.perfil input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  background: #0f1115;
+  color: #e7e9ec;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 8px;
+  outline: none;
+  transition: box-shadow 0.12s, border-color 0.12s;
+  margin-bottom: 0.6rem;
+  box-sizing: border-box;
+}
+
+.perfil input:focus {
+  border-color: rgba(10,102,194,0.9);
+  box-shadow: 0 4px 14px rgba(10,102,194,0.06);
+}
+
+/* Buttons primarios */
+.perfil button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  background: #0a66c2;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.08s;
+}
+
+.perfil button:hover {
+  background: #004182;
+  transform: translateY(-1px);
+}
+
+/* Botón peligro (eliminar) */
+.perfil button.danger {
+  background: transparent;
+  border: 1px solid rgba(255,76,76,0.12);
+  color: #ff9b9b;
+}
+
+.perfil button.danger:hover {
+  background: rgba(255,76,76,0.06);
+  transform: translateY(-1px);
+}
+
+/* Mensajes */
+.perfil .mensaje {
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  color: #e7e9ec;
+  background: rgba(10,102,194,0.06);
+  border: 1px solid rgba(10,102,194,0.08);
+  font-weight: 500;
+}
+
+/* Layout interno: dos columnas en pantallas grandes */
+.perfil .grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 900px) {
+  .perfil .grid {
+    grid-template-columns: 1fr 360px;
+    align-items: start;
+  }
+
+  .perfil .aside-card {
+    position: sticky;
+    top: 28px;
+  }
+}
+
+/* Footer pequeño */
+.perfil .small {
+  font-size: 0.85rem;
+  color: #97a0ab;
+  margin-top: 0.75rem;
+}

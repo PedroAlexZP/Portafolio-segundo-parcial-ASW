@@ -1,0 +1,99 @@
+version: "3.9"
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: gestor_empleo_rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-guest}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmqctl", "status"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - gestor_empleo_net
+
+  servicio_db:
+    image: postgres:16-alpine
+    container_name: servicio_db
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: ${SERVICIO_DB_NAME:-servicio_db}
+      POSTGRES_USER: ${SERVICIO_DB_USER:-servicio_user}
+      POSTGRES_PASSWORD: ${SERVICIO_DB_PASSWORD:-servicio_pass}
+    volumes:
+      - servicio-db-data:/var/lib/postgresql/data
+      - ./docker/init/servicio:/docker-entrypoint-initdb.d
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "pg_isready -U ${SERVICIO_DB_USER:-servicio_user} -d ${SERVICIO_DB_NAME:-servicio_db}"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - gestor_empleo_net
+
+  postulacion_db:
+    image: postgres:16-alpine
+    container_name: postulacion_db
+    restart: unless-stopped
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_DB: ${POSTULACION_DB_NAME:-postulacion_db}
+      POSTGRES_USER: ${POSTULACION_DB_USER:-postulacion_user}
+      POSTGRES_PASSWORD: ${POSTULACION_DB_PASSWORD:-postulacion_pass}
+    volumes:
+      - postulacion-db-data:/var/lib/postgresql/data
+      - ./docker/init/postulacion:/docker-entrypoint-initdb.d
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "pg_isready -U ${POSTULACION_DB_USER:-postulacion_user} -d ${POSTULACION_DB_NAME:-postulacion_db}"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - gestor_empleo_net
+
+  usuario_db:
+    image: postgres:16-alpine
+    container_name: usuario_db
+    restart: unless-stopped
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_DB: ${USUARIO_DB_NAME:-usuario_db}
+      POSTGRES_USER: ${USUARIO_DB_USER:-usuario_user}
+      POSTGRES_PASSWORD: ${USUARIO_DB_PASSWORD:-usuario_pass}
+    volumes:
+      - usuario-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "pg_isready -U ${USUARIO_DB_USER:-usuario_user} -d ${USUARIO_DB_NAME:-usuario_db}"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - gestor_empleo_net
+
+volumes:
+  rabbitmq-data:
+  servicio-db-data:
+  postulacion-db-data:
+  usuario-db-data:
+
+networks:
+  gestor_empleo_net:
+    driver: bridge

@@ -1,0 +1,228 @@
+/* === THEME / GLOBAL === */
+:root {
+  --primary: #0a66c2;
+  --primary-hover: #004182;
+
+  --bg: #0e1117;         /* Fondo base */
+  --panel: #161b22;      /* Panel principal / card */
+  --panel-light: #1e242d;
+  --text: #e6e8ea;       /* Texto principal */
+  --text-muted: #9ba3af; /* Texto secundario */
+  --border: #2a2f36;
+  --error: #ff6b6b;
+
+  --radius: 12px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  font-family: "Inter", "Poppins", "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* === LAYOUT === */
+.login-root {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-shell {
+  display: flex;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  width: 960px;
+  max-width: 100%;
+  border: 1px solid var(--border);
+}
+
+/* === BRAND SIDE === */
+.login-brand {
+  flex: 42%;
+  background: linear-gradient(135deg, #0a66c2, #00366b);
+  color: white;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand-inner {
+  max-width: 300px;
+}
+
+.brand-logo {
+  font-size: 52px;
+}
+
+.brand-title {
+  font-size: 1.9rem;
+  margin: 12px 0 8px;
+  font-weight: 600;
+}
+
+.brand-sub {
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+.brand-illustration {
+  width: 100%;
+  height: 180px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+}
+
+/* === LOGIN CARD === */
+.login-card {
+  flex: 58%;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+/* === ERROR === */
+.card-error {
+  background: rgba(255, 99, 99, 0.12);
+  border-left: 3px solid var(--error);
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--error);
+  font-size: 0.9rem;
+}
+
+/* === FIELDS === */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.input {
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--panel-light);
+  color: var(--text);
+  font-size: 1rem;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.input::placeholder {
+  color: #6b7280;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  background: #1c222b;
+  outline: none;
+}
+
+/* === BUTTONS === */
+.btn {
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  width: 100%;
+  margin-top: 4px;
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-link {
+  background: transparent;
+  color: var(--primary);
+  width: 100%;
+  text-align: center;
+}
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+/* === SOCIAL === */
+.social-btn {
+  border: 1px solid var(--border);
+  background: var(--panel-light);
+  padding: 12px;
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+  width: 100%;
+}
+.social-btn:hover {
+  background: #262d37;
+}
+
+.helper-row {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+}
+
+/* === FORGOT / LINKS === */
+.forgot {
+  color: var(--text-muted);
+  margin-top: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.forgot:hover {
+  text-decoration: underline;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 800px) {
+  .login-shell {
+    flex-direction: column;
+  }
+
+  .login-brand {
+    flex: none;
+    padding: 28px;
+    text-align: center;
+  }
+
+  .brand-inner {
+    margin: 0 auto;
+  }
+
+  .login-card {
+    padding: 32px 24px;
+  }
+
+  .btn-primary,
+  .btn-link,
+  .social-btn {
+    width: 100%;
+  }
+}
